@@ -52,6 +52,9 @@
     function matchEnd(t, p) {
         const len = t.place && t.place.len > 0 ? t.place.len : 0;
         if (len) return addMin(p.time, len);
+        // Tour pas encore enregistré : il recevra la durée des réglages. Sans cela, sa fin suivrait le créneau suivant
+        // et « Décaler » ne ferait jamais disparaître l'alerte d'échauffement.
+        if (changed(t.key)) return addMin(p.time, S.match_len);
         const next = daySlots(p.day).filter(function (h) { return h > p.time; })[0];
         return next || addMin(p.time, S.match_len);
     }

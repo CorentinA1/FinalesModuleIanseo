@@ -63,7 +63,7 @@ function Finale_page_header($cur)
         $html .= '<a href="' . $href . '"' . ($k === $cur ? ' class="cur" aria-current="page"' : '') . '>' . $label . '</a>';
     }
     // Guide utilisateur livré avec le module (docs/), donc lisible sans accès à GitHub.
-    // Le PDF illustré remplacera UTILISATION.md quand les captures seront faites (compétition fictive).
+    // Source du PDF : dev/guide/.
     $guide = is_file(__DIR__ . '/docs/GUIDE-UTILISATEUR.pdf') ? './docs/GUIDE-UTILISATEUR.pdf' : './docs/UTILISATION.md';
     $html .= '<a class="fi-help" href="' . $guide . '" target="_blank" rel="noopener">Mode d\'emploi</a></nav></div>';
     $html .= Finale_guard_banner($GUARD);

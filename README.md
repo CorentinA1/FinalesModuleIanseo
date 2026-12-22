@@ -1,6 +1,6 @@
 # Finale — planning des phases finales pour IANSEO
 
-**Version 0.2.1** (en test)
+**Version 0.2.2** (en test)
 
 Module IANSEO qui place les **matchs des phases finales**, individuels et par équipes, sur les cibles et dans le temps,
 sur une grille par jour : un créneau par ligne, une cible par colonne. On glisse chaque tour (une phase d'une épreuve)
@@ -26,6 +26,7 @@ Ensuite, les mises à jour se font depuis IANSEO : **Modules › Finale › Mise
 
 ## Documentation
 
+- **[Guide utilisateur (PDF)](docs/GUIDE-UTILISATEUR.pdf)** : le mode d'emploi illustré, à lire ou à imprimer ; aussi dans le module, lien « Mode d'emploi »
 - [Installation, mise à jour et désinstallation](docs/INSTALLATION.md)
 - [Utilisation](docs/UTILISATION.md)
 - [Ce que le module lit et écrit](docs/DONNEES.md)

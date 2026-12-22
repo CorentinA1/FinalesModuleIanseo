@@ -1,5 +1,13 @@
 # Nouveautés
 
+## 0.2.2 — 2026-12-23 (version de test)
+
+- **Guide utilisateur illustré** (PDF), ouvert par le lien « Mode d'emploi ».
+- Corrigé : « Décaler … et la suite » ne faisait pas disparaître l'alerte d'échauffement sur un planning neuf, et chaque
+  clic décalait encore.
+- Corrigé : en double match, la case d'un tour n'était dessinée que sur la moitié de ses cibles (l'enregistrement était juste).
+- Confirmations de la page Réglages (durée d'un match, décalage d'un jour) mises en forme.
+
 ## 0.2.1 — 2026-12-23 (version de test)
 
 Première version publique.

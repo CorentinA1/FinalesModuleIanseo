@@ -1,5 +1,7 @@
 # Utiliser le module Finale
 
+> Le **[guide utilisateur illustré (PDF)](GUIDE-UTILISATEUR.pdf)** explique la même chose pas à pas, avec des captures d'écran.
+
 Le module place les **matchs des phases finales** (individuels et équipes) sur les cibles et dans le temps, sur une
 grille : un créneau par ligne, une cible par colonne. Il remplace la saisie, épreuve par épreuve, des écrans
 « N° de cible » et « Programmation » d'IANSEO. Ce qu'il enregistre est **le planning d'IANSEO** : on le retrouve
@@ -63,12 +65,12 @@ suivant. Options :
   créneau suivent), « + Ajouter un créneau » en bas. La colonne **Horaire** donne aussi la phase jouée (« 1/8 », « Finales »…).
 - **Supprimer un créneau** : la croix à côté de son heure. S'il porte des matchs, le module demande confirmation : ils reviennent
   dans les « Tours à placer », avec les tours suivants et les épreuves liées qui en découlent.
-- À gauche, les **tours à placer** : un tour = une phase d'une épreuve (ex. « U15M 1/8 », 8 matchs dont 3 byes).
-- **Glissez** un tour sur la grille, ou **cliquez-le** puis cliquez la première cible. Glissez-le à gauche, ou la croix
+- Au-dessus de la grille, les **tours à placer** : un tour = une phase d'une épreuve (ex. « U15M 1/8 », 8 matchs dont 3 byes).
+- **Glissez** un tour sur la grille, ou **cliquez-le** puis cliquez la première cible. Glissez-le dans « Tours à placer », ou la croix
   ×, pour le retirer.
 - **Toute une épreuve d'un coup** : maintenez **Ctrl** en glissant un tour (ou en cliquant sa nouvelle place) : tous
-  les tours de l'épreuve ce jour-là bougent du même nombre de cibles et de créneaux. Ctrl en relâchant sur la colonne
-  de gauche retire toute l'épreuve.
+  les tours de l'épreuve ce jour-là bougent du même nombre de cibles et de créneaux. Ctrl en relâchant sur
+  « Tours à placer » retire toute l'épreuve.
 - **Épreuves liées** (ex. DRE Homme classique « 5 – 8 » et « 9 – 12 », reliées à DRE Homme classique dans
   Finales › Règles de l'épreuve d'IANSEO) : elles ont la couleur de leur épreuve mère et un bord gauche épais, et
   sont rangées sous elle (« → perdants des 1/4 de DREHCL »). Elles se tirent obligatoirement **après** le tour de
