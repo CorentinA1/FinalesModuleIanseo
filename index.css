@@ -1,0 +1,249 @@
+/* Module Finale — toutes les pages. Tout est préfixé par #fi.
+ *
+ * Couleurs : uniquement les variables d'Ianseo (Common/Styles/colors.css), que le module THEME redéfinit pour chaque
+ * palette et pour le mode sombre, comme EQUIPE. Les couleurs des tours (par épreuve, distance ou phase) sont une
+ * teinte (--h) mêlée à --row-background pour le fond et à --black pour le bord : lisibles dans les deux modes.
+ */
+#fi {
+    --bleu: var(--main-text);
+    --bandeau: var(--header-background, var(--header-dark));  /* dégradé : bandeau, boutons */
+    --plein: var(--header-td, var(--header-dark));            /* fonds pleins unis : étape en cours, sélection */
+    --sur-plein: var(--row-main-text);
+    --lien: var(--thm-link, var(--header-dark));              /* liens, bordures d'accent */
+    --teinte: color-mix(in srgb, var(--lien) 9%, var(--row-background));  /* en-têtes de cartes et de tableaux */
+    --bleu-clair: var(--table-background);
+    --bord: var(--input-border);
+    --gris: color-mix(in srgb, var(--text-muted) 65%, var(--black));
+    --texte: var(--text-dark);
+    --fond: var(--row-background);
+    --neutre: var(--header-light);
+    --champ: var(--row-background);
+    --champ-texte: var(--black);
+    --rouge: color-mix(in srgb, var(--text-danger) 70%, var(--black));
+    --rouge-fond: color-mix(in srgb, var(--text-danger) 14%, var(--row-background));
+    --orange: color-mix(in srgb, var(--text-warning) 50%, var(--black));
+    --orange-fond: color-mix(in srgb, var(--text-warning) 16%, var(--row-background));
+    --vert: color-mix(in srgb, var(--text-success) 60%, var(--black));
+    --vert-fond: color-mix(in srgb, var(--text-success) 14%, var(--row-background));
+    margin: 0; padding: 8px 12px 40px; font-size: 13px; color: var(--texte);
+}
+#fi a:focus-visible, #fi button:focus-visible, #fi summary:focus-visible, #fi input:focus-visible, #fi select:focus-visible { outline: 2px solid var(--lien); outline-offset: 2px; }
+#fi h3 { color: var(--bleu); margin: 2px 0 8px; font-size: 15px; }
+#fi a { color: var(--lien); }
+#fi .fi-muted { color: var(--gris); }
+
+/* En-tête et pied communs (comme EQUIPE) */
+#fi .fi-head { background: var(--bandeau); border-radius: 12px; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
+#fi .fi-head h2 { margin: 0; font-size: 20px; color: var(--sur-plein); }
+#fi .fi-head nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+#fi .fi-head nav a { padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; color: var(--sur-plein); }
+#fi .fi-head nav a:hover { background: color-mix(in srgb, var(--sur-plein) 16%, transparent); }
+#fi .fi-head nav a.cur { background: var(--fond); color: var(--lien); }
+#fi .fi-head nav a:focus-visible { outline-color: var(--sur-plein); }
+#fi .fi-head nav a.fi-help { font-weight: 400; text-decoration: underline; }
+#fi .fi-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--bord); color: var(--gris); font-size: 12px; }
+
+/* Bandeaux, cartes */
+#fi .fi-banner { border-radius: 8px; padding: 9px 14px; margin: 8px 0; border-left: 4px solid; color: var(--texte); }
+#fi .fi-banner a { color: inherit; text-decoration: underline; }
+#fi .fi-banner ul { margin: 4px 0 0 18px; padding: 0; }
+#fi .fi-red { background: var(--rouge-fond); border-color: var(--rouge); }
+#fi .fi-orange { background: var(--orange-fond); border-color: var(--orange); }
+#fi .fi-green { background: var(--vert-fond); border-color: var(--vert); }
+#fi .fi-info { background: var(--teinte); border-color: var(--lien); }
+#fi .fi-card { background: var(--fond); border: 1px solid var(--bord); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; color: var(--texte); }
+/* En-tête teinté : le premier titre de la carte, jusqu'aux bords (pas « Tours à placer », dont le titre est sur la ligne) */
+#fi .fi-card:not(.fi-pool) > h3:first-of-type { margin: -14px -16px 12px; padding: 9px 16px; border-bottom: 1px solid var(--bord); border-radius: 11px 11px 0 0; background: var(--teinte); }
+#fi .fi-card > :last-child:not(summary):not(h3) { margin-bottom: 0; }
+#fi .fi-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+#fi .fi-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+#fi .fi-scroll { overflow-x: auto; }
+#fi .fi-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 4px; }
+#fi .fi-kpi { padding: 8px 16px; border: 1px solid var(--bord); border-radius: 12px; background: var(--fond); color: var(--gris); }
+#fi .fi-kpi b { display: block; font-size: 22px; color: var(--bleu); }
+#fi .fi-card[hidden] { display: none; }
+
+/* Boutons et champs */
+#fi button { font: inherit; border-radius: 10px; padding: 6px 14px; cursor: pointer; border: 1px solid var(--plein); background: var(--bandeau); color: var(--sur-plein); font-weight: 700; }
+#fi button:hover:not(:disabled), #fi a.fi-btn:hover { opacity: .85; }
+#fi button.ghost { background: var(--fond); color: var(--lien); border-color: var(--lien); }
+#fi button.small, #fi a.fi-btn.small { padding: 3px 10px; font-size: 12px; border-radius: 8px; }
+#fi button:disabled { opacity: .45; cursor: not-allowed; }
+#fi a.fi-btn { display: inline-block; border-radius: 10px; padding: 6px 14px; border: 1px solid var(--plein); background: var(--bandeau); color: var(--sur-plein); font-weight: 700; text-decoration: none; }
+#fi a.fi-btn.ghost { background: var(--fond); color: var(--lien); border-color: var(--lien); }
+#fi select, #fi input[type=text], #fi input[type=number], #fi input[type=time] { font: inherit; padding: 4px 8px; border: 2px solid var(--bord); border-radius: 8px; background: var(--champ); color: var(--champ-texte); }
+#fi input[type=number] { width: 70px; }
+#fi input[type=checkbox], #fi input[type=radio] { accent-color: var(--lien); }
+#fi .fi-form { display: grid; grid-template-columns: max-content 1fr; gap: 8px 12px; align-items: center; }
+#fi .fi-form > label { font-weight: 600; }
+#fi label.fi-check { display: inline-flex; align-items: center; gap: 6px; font-weight: 400 !important; cursor: pointer; }
+#fi table.fi-table { border-collapse: separate; border-spacing: 0; width: 100%; background: var(--fond); border: 1px solid var(--bord); border-radius: 10px; overflow: hidden; }
+#fi table.fi-table th, #fi table.fi-table td { border: none; border-bottom: 1px solid var(--bord); padding: 6px 10px; text-align: left; vertical-align: top; color: var(--texte); }
+#fi table.fi-table tr:last-child > td { border-bottom: none; }
+#fi table.fi-table tr:hover > td { background: var(--teinte); }
+#fi table.fi-table th { background: var(--bleu-clair); color: var(--bleu); }
+#fi .b { display: inline-block; border-radius: 9px; padding: 0 7px; font-size: 11px; font-weight: 600; background: var(--neutre); color: var(--texte); }
+#fi .b.ok { background: var(--vert-fond); color: var(--vert); }
+#fi .b.orange { background: var(--orange-fond); color: var(--orange); }
+
+/* Barre d'outils du planning */
+#fi .fi-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 8px 12px; }
+#fi .fi-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+#fi .fi-tools label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+#fi .fi-day { color: var(--gris); }
+
+/* Mise en page : tours à placer | grille */
+/* « Tours à placer » au-dessus de la grille, sur toute la largeur : la grille garde toute la page pour les cibles.
+ * Les épreuves s'y rangent côte à côte ; tout placé : une seule ligne. */
+#fi .fi-layout { margin-top: 8px; }
+#fi .fi-pool { margin-bottom: 12px; max-height: 40vh; overflow-y: auto; }
+#fi .fi-pool > h3 { display: inline-block; margin-right: 10px; }
+#fi .fi-pool > p { display: inline; }
+#fi #fi-pool-list { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: flex-start; margin-top: 8px; }
+#fi .fi-pool.empty #fi-pool-list { display: inline-flex; margin: 0; }
+#fi .fi-pool.empty > p { display: none; }
+#fi .fi-pool.empty { padding-top: 6px; padding-bottom: 6px; }
+#fi .fi-pool.empty > h3 { margin: 0 10px 0 0; }
+#fi .fi-main { min-width: 0; }
+#fi .fi-ev { flex: 0 1 230px; min-width: 180px; margin-bottom: 4px; }
+#fi .fi-ev-t { font-weight: 700; color: var(--bleu); margin-bottom: 4px; }
+#fi .fi-ev-t .fi-muted { font-weight: 400; font-size: 11px; }
+#fi .fi-pool .fi-b { margin: 3px 0; }
+
+/* Tours */
+#fi .fi-b {
+    position: relative; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 3px 8px; min-width: 0;
+    border: 2px solid color-mix(in srgb, hsl(var(--h) 70% 45%) 80%, var(--black)); border-radius: 6px;
+    background: color-mix(in srgb, hsl(var(--h) 75% 50%) 24%, var(--row-background)); color: var(--texte);
+    cursor: grab; user-select: none; overflow: hidden;
+}
+#fi .fi-b .t { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#fi .fi-b .s { font-size: 11px; color: color-mix(in srgb, var(--gris) 45%, var(--black)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#fi .fi-b.sel { outline: 3px solid var(--lien); outline-offset: 1px; }
+#fi .fi-b.chg { border-style: dashed; }
+#fi .fi-b.dim { opacity: .3; }
+#fi .fi-b.drag { opacity: .4; }
+#fi .fi-b button.x { position: absolute; top: 1px; right: 2px; padding: 0 5px; line-height: 16px; font-size: 14px; background: transparent; border: none; color: var(--gris); }
+#fi .fi-b button.x:hover { color: var(--rouge); }
+#fi .fi-b.half { flex-direction: row; align-items: center; gap: 6px; padding: 0 18px 0 6px; }
+#fi .fi-b.half button.x { top: 50%; transform: translateY(-50%); }
+#fi .fi-b.half .t { font-size: 11px; }
+#fi .fi-b.half .s { font-size: 10px; }
+#fi .fi-b .t small { font-weight: 400; color: var(--gris); }
+#fi .fi-b.irr { outline: 2px dashed var(--orange); outline-offset: -4px; }
+#fi .fi-b.locked { cursor: not-allowed; opacity: .75; }
+#fi .fi-b.one { padding: 3px 4px; }
+#fi .fi-b.one .t { font-size: 11px; text-overflow: clip; }
+#fi .fi-b.one button.x { top: -2px; right: 0; padding: 0 2px; font-size: 12px; }
+
+/* Grille : un créneau par ligne, une cible par colonne */
+/* Un créneau = deux rangées : A/B en haut, C/D en bas (cibles partagées en double match) ; un tour sans double
+ * match occupe les deux. Colonnes : posées par planning.js selon le nombre de cibles des finales. */
+#fi .fi-slot { display: grid; grid-template-rows: 28px 28px; gap: 0; border-top: 1px solid var(--bord); position: relative; }
+#fi .fi-slot > .fi-lab, #fi .fi-slot > .fi-cell { grid-row: 1 / span 2; }
+#fi .fi-slot.fi-hdr { grid-template-rows: 38px; border-top: none; position: sticky; top: 0; z-index: 3; background: var(--fond); }
+#fi .fi-slot.fi-hdr > * { grid-row: 1; }
+/* Colonne « Horaire » : sobre, un filet à droite. Créneau : l'heure (taille du texte), la phase dans une petite
+ * étiquette au trait fin. Échauffement : l'heure, puis « échauff. » en petit italique. */
+#fi .fi-lab { grid-column: 1; display: flex; align-items: center; gap: 2px; position: relative; min-width: 0;
+    border-right: 1px solid var(--bord); padding: 0 6px 0 2px; }
+#fi .fi-hdr .fi-lab { font-weight: 700; color: var(--bleu); font-size: 12px; }
+#fi .fi-lab button.fi-time { background: none; border: none; color: var(--bleu); padding: 0; font-size: 13px; line-height: 16px;
+    font-weight: 700; text-decoration: underline dotted 1px; text-underline-offset: 2px; }
+#fi .fi-lab button.x { position: absolute; top: 1px; right: 1px; background: none; border: none; color: var(--gris); padding: 0 2px; font-size: 11px; }
+#fi .fi-when { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; max-width: 100%; }
+#fi .fi-ph { display: inline-block; max-width: 100%; box-sizing: border-box; padding: 0 5px; border-radius: 7px;
+    border: 1px solid color-mix(in srgb, var(--bleu) 45%, transparent); color: var(--bleu);
+    font-size: 10px; line-height: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#fi .fi-th { text-align: center; font-weight: 700; color: var(--bleu); display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--bleu-clair); }
+#fi .fi-th small { font-weight: 400; font-size: 10px; color: var(--gris); }
+#fi .fi-th.bad small { color: var(--orange); font-weight: 700; }
+#fi .fi-cell { border-left: 1px dashed var(--bleu-clair); }
+#fi .fi-slot .fi-b { margin: 2px; z-index: 1; }
+#fi .fi-selcard { border-left: 5px solid var(--lien); }
+#fi .fi-selcard p { margin: 6px 0; }
+#fi details.fi-banner summary { cursor: pointer; }
+#fi .fi-prev { margin: 2px 0; border-radius: 6px; border: 2px solid; z-index: 2; pointer-events: none; }
+#fi .fi-prev.ok { border-color: var(--vert); background: color-mix(in srgb, var(--vert-fond) 70%, transparent); }
+#fi .fi-prev.warn { border-color: var(--orange); background: color-mix(in srgb, var(--orange-fond) 70%, transparent); }
+#fi .fi-prev.bad { border-color: var(--rouge); background: color-mix(in srgb, var(--rouge-fond) 70%, transparent); }
+#fi #fi-hint { min-height: 20px; margin: 0 0 6px; font-weight: 600; }
+#fi #fi-hint.ok { color: var(--vert); }
+#fi #fi-hint.warn { color: var(--orange); }
+#fi #fi-hint.bad { color: var(--rouge); }
+
+@media (max-width: 760px) {
+    #fi .fi-pool { max-width: none; position: static; max-height: none; }
+    #fi .fi-form { grid-template-columns: 1fr; }
+}
+@media print {
+    #fi .fi-head nav, #fi .fi-actions, #fi .fi-toolbar, #fi .fi-pool, #fi .fi-kpis { display: none; }
+}
+
+/* Échauffements : une ligne fine au-dessus du créneau du match ; pointillés = sera créé à l'enregistrement */
+#fi .fi-warm { display: grid; grid-template-rows: 22px; border-top: 1px dashed var(--bleu-clair); }
+#fi .fi-warm > * { grid-row: 1; }
+#fi .fi-warm .fi-lab { gap: 4px; white-space: nowrap; border-right-style: dashed; }
+#fi .fi-warm .fi-lab b { font-size: 11px; color: var(--texte); }
+#fi .fi-warm .fi-lab i { font-size: 9px; color: var(--gris); }
+#fi .fi-wb { margin: 2px; padding: 0 6px; border-radius: 4px; font-size: 10px; line-height: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    color: var(--texte); border: 1px solid color-mix(in srgb, hsl(var(--h) 70% 45%) 80%, var(--black));
+    background: repeating-linear-gradient(135deg, color-mix(in srgb, hsl(var(--h) 75% 50%) 30%, var(--row-background)) 0 6px, var(--row-background) 6px 10px); }
+#fi .fi-wb.plan { border-style: dashed; opacity: .85; }
+
+/* Barre d'enregistrement : collée en bas de l'écran tant qu'il reste des modifications */
+#fi .fi-savebar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 12px; padding: 10px 14px; border: 2px solid var(--orange); border-radius: 12px; background: var(--orange-fond);
+    box-shadow: 0 -4px 12px color-mix(in srgb, var(--black) 20%, transparent); }
+#fi .fi-savebar[hidden] { display: none; }
+
+/* Configuration des épreuves (liens vers IANSEO) */
+#fi details.fi-config summary { cursor: pointer; }
+#fi details.fi-config ul { margin: 8px 0 4px 18px; padding: 0; line-height: 1.7; }
+
+/* Épreuves liées (places 5–8…) : rangées sous leur mère, même couleur, bord gauche épais */
+#fi .fi-ev.kid { margin-left: calc(var(--depth, 1) * 12px); padding-left: 8px; border-left: 2px solid var(--bord); }
+#fi .fi-link { font-size: 11px; color: var(--gris); font-style: italic; }
+#fi p.fi-link { font-size: 12px; margin: 4px 0; }
+#fi .fi-b.kid { border-left-width: 6px; }
+
+/* Cibles d'un tour qui ne portent que des byes (qualifiés d'office, personne n'y tire ce tour) : hachures marquées,
+ * séparation en pointillés et mention « bye » en bas de la cible */
+#fi .fi-bye { position: absolute; top: 0; bottom: 0; z-index: 0; pointer-events: none; border-left: 1px dashed var(--gris);
+    background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--row-background) 55%, transparent) 0 4px,
+        color-mix(in srgb, var(--gris) 45%, transparent) 4px 7px); }
+#fi .fi-bye b { position: absolute; left: 0; right: 0; bottom: 1px; text-align: center; font-size: 9px; font-weight: 700;
+    letter-spacing: .5px; text-transform: uppercase; color: var(--texte); }
+#fi .fi-b.half .fi-bye b { display: none; }
+#fi .fi-legend-bye { display: inline-block; width: 14px; height: 10px; vertical-align: middle; border: 1px dashed var(--gris);
+    background: repeating-linear-gradient(45deg, transparent 0 3px, color-mix(in srgb, var(--gris) 45%, transparent) 3px 5px); }
+#fi .fi-b > .t, #fi .fi-b > .s { position: relative; z-index: 1; }
+#fi .fi-b.ghost { opacity: .45; border-style: dotted; }
+
+/* Choix sur plusieurs lignes (Réglages › Byes) : le texte peut revenir à la ligne */
+#fi .fi-choices label.fi-check { white-space: normal; align-items: flex-start; margin: 2px 0; }
+#fi .fi-choices label.fi-check input { margin-top: 3px; }
+#fi table.fi-table td.num, #fi table.fi-table th.num { text-align: right; }
+#fi table.fi-table tr.kid td:first-child { padding-left: 22px; }
+#fi .fi-days { display: flex; flex-direction: column; gap: 4px; }
+#fi label.fi-day-start { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 400; }
+
+/* Configuration des épreuves : avertissement en rouge, puis les étapes numérotées dans l'ordre */
+#fi .fi-danger { margin: 10px 0; padding: 8px 12px; border: 1px solid var(--rouge); border-left-width: 5px; border-radius: 6px;
+    background: var(--rouge-fond); color: var(--rouge); }
+#fi .fi-danger b { color: var(--rouge); }
+#fi ol.fi-steps { counter-reset: fi-step; list-style: none; margin: 6px 0 4px; padding: 0; }
+#fi ol.fi-steps > li { counter-increment: fi-step; position: relative; padding: 3px 0 3px 34px; margin: 6px 0; line-height: 1.45; }
+#fi ol.fi-steps > li::before { content: counter(fi-step); position: absolute; left: 0; top: 2px; width: 22px; height: 22px;
+    border-radius: 50%; background: var(--bleu); color: var(--fond); font-weight: 700; font-size: 12px; line-height: 22px; text-align: center; }
+/* Configuration des épreuves : tableau des étapes, individuels et équipes côte à côte */
+#fi table.fi-steps-t { width: 100%; border-collapse: collapse; margin: 4px 0; }
+#fi table.fi-steps-t th { text-align: left; color: var(--bleu); font-size: 12px; padding: 4px 8px; border-bottom: 2px solid var(--bleu-clair); }
+#fi table.fi-steps-t td { padding: 7px 8px; border-bottom: 1px solid var(--bord); vertical-align: middle; }
+#fi table.fi-steps-t td small { display: block; color: var(--gris); font-size: 11px; margin-top: 1px; }
+#fi table.fi-steps-t td.n { width: 26px; padding-right: 0; }
+#fi table.fi-steps-t td.n span { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--bleu); color: var(--fond);
+    font-weight: 700; font-size: 12px; line-height: 22px; text-align: center; }
+#fi table.fi-steps-t td:nth-child(3), #fi table.fi-steps-t td:nth-child(4) { width: 24%; white-space: nowrap; }
+#fi table.fi-steps-t td.both { text-align: center; }
+#fi .fi-orange-t { color: var(--orange); font-weight: 600; }
